@@ -1,1 +1,127 @@
+/* Modal base */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
 
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  /* Permite que o modal seja maior que o container pai */
+  min-width: 800px;
+  max-width: 95vw;
+}
+
+/* Grid mosaico */
+.grid-mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto auto auto;
+  /* Definindo áreas nomeadas */
+  grid-template-areas:
+    "foto   info1   info2   info3"
+    "foto   acao    extra   extra"
+    "rodape rodape  btn1    btn2";
+  gap: 12px;
+  padding: 20px;
+}
+
+/* Células */
+.cell {
+  background: #f5f7fa;
+  border: 1px solid #e0e5ec;
+  border-radius: 8px;
+  padding: 16px;
+  font-weight: 500;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.foto {
+  grid-area: foto;
+  background: #e3f2fd;
+  min-height: 200px;
+}
+
+.info1, .info2, .info3 {
+  background: #e8f5e9;
+}
+
+.acao {
+  /* Ocupa 1 coluna + ~15% da próxima → ajuste com grid-column-end */
+  grid-column: 2 / span 1;
+  /* Para ocupar 15% da col3, podemos usar: */
+  grid-column-end: 2.15; /* ✅ Sintaxe fracionária (CSS Grid Level 2) */
+  /* Mas navegadores ainda têm suporte limitado → alternativa abaixo */
+}
+
+/* 👇 Alternativa prática (recomendada hoje): usar span + ajuste por width */
+.acao {
+  grid-column: 2;
+  grid-row: 2;
+  /* Força ocupar ~65% da coluna 2 (deixa 35% vago p/ efeito visual) */
+  width: 65%;
+  justify-self: start;
+  background: #fff3e0;
+}
+
+.extra {
+  grid-area: extra;
+  background: #ede7f6;
+}
+
+.rodape {
+  grid-area: rodape;
+  background: #eee;
+  /* Ocupa col1 + 40% da col2 → simulamos com span 2 + width */
+  grid-column: 1 / span 2;
+  width: calc(100% + 40%); /* não funciona → melhor: */
+  /* ✅ Solução realista: deixe `rodape` em 1/2, e ajuste com pseudo-elemento ou flex */
+}
+
+/* Ajuste REALISTA (recomendado para produção) */
+.rodape {
+  grid-column: 1 / span 2;
+  background: #eee;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.rodape::after {
+  content: "";
+  flex: 0 0 40%;
+}
+
+.btn1, .btn2 {
+  background: #4caf50;
+  color: white;
+  font-weight: bold;
+}
+.btn1 { grid-column: 3; background: #9e9e9e; }
+.btn2 { grid-column: 4; }
+
+/* Botão fechar */
+.close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #999;
+}
+.close:hover { color: #333; }
