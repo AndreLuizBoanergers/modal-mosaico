@@ -1,0 +1,24 @@
+<!-- Trigger (opcional) -->
+<button onclick="document.getElementById('modal').style.display = 'grid'">Abrir Modal</button>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <!-- Grid interno -->
+    <div class="grid-mosaico">
+      <div class="cell foto">📸 Foto</div>
+      <div class="cell info1">🔍 Info 1</div>
+      <div class="cell info2">🏷️ Info 2</div>
+      <div class="cell info3">📦 Info 3</div>
+
+      <div class="cell acao">✅ Ação Principal</div>
+      <div class="cell extra">➕ Extra (2 colunas)</div>
+
+      <div class="cell rodape">📝 Rodapé (col1 + parte col2)</div>
+      <div class="cell btn1">◀️ Voltar</div>
+      <div class="cell btn2">Avançar ▶️</div>
+    </div>
+
+    <button class="close" onclick="document.getElementById('modal').style.display = 'none'">&times;</button>
+  </div>
+</div>
